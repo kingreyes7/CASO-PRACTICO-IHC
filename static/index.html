@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicción de Intención de Compra - Comercio Electrónico</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Intención de Compra en Comercio Electrónico</h1>
+            <p class="subtitle">Predice en tiempo real si un visitante realizará una compra usando Aprendizaje Automático.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Panel: Inputs Form -->
+            <section class="card form-panel">
+                <h2><span class="icon">⚙️</span> Panel de Configuración</h2>
+                
+                <!-- Quick Profiles -->
+                <div class="profile-section">
+                    <label>Perfiles de Prueba Rápidos:</label>
+                    <div class="btn-group">
+                        <button type="button" id="btn-buyer" class="btn btn-secondary">🛍️ Comprador Decidido</button>
+                        <button type="button" id="btn-bouncer" class="btn btn-secondary">🚪 Rebotador Rápido</button>
+                        <button type="button" id="btn-shopper" class="btn btn-secondary">👀 Vitrineador Indeciso</button>
+                    </div>
+                </div>
+
+                <form id="prediction-form">
+                    <!-- Category 1: Pages Visited -->
+                    <div class="form-group-title">📄 Actividad en la Sesión</div>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label for="Administrative">Páginas Administrativas</label>
+                            <input type="number" id="Administrative" name="Administrative" min="0" value="0">
+                        </div>
+                        <div class="input-box">
+                            <label for="Administrative_Duration">Duración Admin. (seg.)</label>
+                            <input type="number" id="Administrative_Duration" name="Administrative_Duration" min="0" step="any" value="0.0">
+                        </div>
+                        <div class="input-box">
+                            <label for="Informational">Páginas Informativas</label>
+                            <input type="number" id="Informational" name="Informational" min="0" value="0">
+                        </div>
+                        <div class="input-box">
+                            <label for="Informational_Duration">Duración Inform. (seg.)</label>
+                            <input type="number" id="Informational_Duration" name="Informational_Duration" min="0" step="any" value="0.0">
+                        </div>
+                        <div class="input-box">
+                            <label for="ProductRelated">Páginas de Producto</label>
+                            <input type="number" id="ProductRelated" name="ProductRelated" min="0" value="1">
+                        </div>
+                        <div class="input-box">
+                            <label for="ProductRelated_Duration">Duración Producto (seg.)</label>
+                            <input type="number" id="ProductRelated_Duration" name="ProductRelated_Duration" min="0" step="any" value="10.0">
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Page Metrics -->
+                    <div class="form-group-title">📊 Métricas del Comportamiento</div>
+                    
+                    <div class="slider-box">
+                        <div class="slider-labels">
+                            <label for="BounceRates">Tasa de Rebote (Bounce Rate)</label>
+                            <span id="val-BounceRates">0.0%</span>
+                        </div>
+                        <input type="range" id="BounceRates" name="BounceRates" min="0" max="0.2" step="0.005" value="0">
+                    </div>
+
+                    <div class="slider-box">
+                        <div class="slider-labels">
+                            <label for="ExitRates">Tasa de Salida (Exit Rate)</label>
+                            <span id="val-ExitRates">0.0%</span>
+                        </div>
+                        <input type="range" id="ExitRates" name="ExitRates" min="0" max="0.2" step="0.005" value="0">
+                    </div>
+
+                    <div class="slider-box">
+                        <div class="slider-labels">
+                            <label for="PageValues">Valor de Página (Page Value)</label>
+                            <span id="val-PageValues">0.0</span>
+                        </div>
+                        <input type="range" id="PageValues" name="PageValues" min="0" max="200" step="1" value="0">
+                    </div>
+
+                    <div class="slider-box">
+                        <div class="slider-labels">
+                            <label for="SpecialDay">Cercanía a Día Especial</label>
+                            <span id="val-SpecialDay">0.0</span>
+                        </div>
+                        <input type="range" id="SpecialDay" name="SpecialDay" min="0" max="1.0" step="0.1" value="0">
+                    </div>
+
+                    <!-- Category 3: Context Info -->
+                    <div class="form-group-title">🌐 Datos de Contexto</div>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label for="Month">Mes</label>
+                            <select id="Month" name="Month">
+                                <option value="Feb">Febrero</option>
+                                <option value="Mar">Marzo</option>
+                                <option value="May" selected>Mayo</option>
+                                <option value="June">Junio</option>
+                                <option value="Jul">Julio</option>
+                                <option value="Aug">Agosto</option>
+                                <option value="Sep">Septiembre</option>
+                                <option value="Oct">Octubre</option>
+                                <option value="Nov">Noviembre</option>
+                                <option value="Dec">Diciembre</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label for="VisitorType">Tipo de Visitante</label>
+                            <select id="VisitorType" name="VisitorType">
+                                <option value="Returning_Visitor" selected>Visitante Frecuente</option>
+                                <option value="New_Visitor">Visitante Nuevo</option>
+                                <option value="Other">Otro</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label for="Weekend">¿Fin de Semana?</label>
+                            <select id="Weekend" name="Weekend">
+                                <option value="false" selected>No</option>
+                                <option value="true">Sí</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label for="OperatingSystems">Sistema Operativo</label>
+                            <select id="OperatingSystems" name="OperatingSystems">
+                                <option value="1">Windows (1)</option>
+                                <option value="2" selected>macOS (2)</option>
+                                <option value="3">Android (3)</option>
+                                <option value="4">iOS (4)</option>
+                                <option value="5">Linux (5)</option>
+                                <option value="6">ChromeOS (6)</option>
+                                <option value="7">Otros OS (7)</option>
+                                <option value="8">Otros OS (8)</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label for="Browser">Navegador Web</label>
+                            <select id="Browser" name="Browser">
+                                <option value="1">Chrome (1)</option>
+                                <option value="2" selected>Safari (2)</option>
+                                <option value="3">Firefox (3)</option>
+                                <option value="4">Edge (4)</option>
+                                <option value="5">Opera (5)</option>
+                                <option value="6">Internet Explorer (6)</option>
+                                <option value="7">Android Browser (7)</option>
+                                <option value="8">Safari Mobile (8)</option>
+                                <option value="9">Otros (9)</option>
+                                <option value="10">Otros (10)</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label for="Region">Región Geográfica</label>
+                            <select id="Region" name="Region">
+                                <option value="1" selected>Región 1</option>
+                                <option value="2">Región 2</option>
+                                <option value="3">Región 3</option>
+                                <option value="4">Región 4</option>
+                                <option value="5">Región 5</option>
+                                <option value="6">Región 6</option>
+                                <option value="7">Región 7</option>
+                                <option value="8">Región 8</option>
+                                <option value="9">Región 9</option>
+                            </select>
+                        </div>
+                        <div class="input-box full-width">
+                            <label for="TrafficType">Tipo de Tráfico (Origen)</label>
+                            <select id="TrafficType" name="TrafficType">
+                                <option value="1">Búsqueda Directa (1)</option>
+                                <option value="2" selected>Búsqueda Orgánica (2)</option>
+                                <option value="3">Social Media (3)</option>
+                                <option value="4">Publicidad Pagada (4)</option>
+                                <option value="5">Referidos (5)</option>
+                                <option value="6">Campañas Email (6)</option>
+                                <option value="8">Campañas Afiliados (8)</option>
+                                <option value="10">Tráfico Directo Especial (10)</option>
+                                <option value="13">Buscador Alternativo (13)</option>
+                                <option value="20">Otros Canales (20)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="btn btn-primary">📊 Calcular Intención de Compra</button>
+                </form>
+            </section>
+
+            <!-- Right Panel: Prediction Results Dashboard -->
+            <section class="results-panel">
+                <!-- Verdict Card -->
+                <div class="card verdict-card init-state" id="verdict-container">
+                    <div class="verdict-icon" id="verdict-icon">🔮</div>
+                    <div class="verdict-info">
+                        <h3>Veredicto de Compra</h3>
+                        <p id="verdict-text">Configure los parámetros a la izquierda y presione Calcular.</p>
+                    </div>
+                </div>
+
+                <!-- Probability charts comparison -->
+                <div class="models-comparison">
+                    <!-- Decision Tree -->
+                    <div class="card model-card" id="card-dt">
+                        <div class="model-header">
+                            <h3>Árbol de Decisión</h3>
+                            <span class="badge" id="badge-dt">-</span>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="gauge-fill" id="fill-dt" cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 283;"></circle>
+                                </svg>
+                                <div class="gauge-value" id="val-dt">0%</div>
+                            </div>
+                        </div>
+                        <p class="model-desc">El mejor modelo según F1-Score en el notebook.</p>
+                    </div>
+
+                    <!-- Random Forest -->
+                    <div class="card model-card" id="card-rf">
+                        <div class="model-header">
+                            <h3>Random Forest</h3>
+                            <span class="badge" id="badge-rf">-</span>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="gauge-fill" id="fill-rf" cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 283;"></circle>
+                                </svg>
+                                <div class="gauge-value" id="val-rf">0%</div>
+                            </div>
+                        </div>
+                        <p class="model-desc">Clasificador robusto basado en múltiples árboles.</p>
+                    </div>
+
+                    <!-- SVM -->
+                    <div class="card model-card" id="card-svm">
+                        <div class="model-header">
+                            <h3>Máquina de Soporte Vectorial</h3>
+                            <span class="badge" id="badge-svm">-</span>
+                        </div>
+                        <div class="gauge-container">
+                            <div class="gauge">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="45"></circle>
+                                    <circle class="gauge-fill" id="fill-svm" cx="50" cy="50" r="45" style="stroke-dasharray: 283; stroke-dashoffset: 283;"></circle>
+                                </svg>
+                                <div class="gauge-value" id="val-svm">0%</div>
+                            </div>
+                        </div>
+                        <p class="model-desc">Predicción utilizando distancias y normalización.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Spinner overlay -->
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Procesando parámetros con el servidor Flask...</p>
+    </div>
+
+    <script src="static/main.js"></script>
+</body>
+</html>
